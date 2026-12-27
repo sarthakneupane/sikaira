@@ -2,24 +2,29 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Seed the application's database. Demo accounts and content are added only on a local machine.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $demo = app()->environment('local');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            RolesAndPermissionsSeeder::class,
+            ExaminationSeeder::class,
+            AcademicStructureSeeder::class,
+            ...($demo ? [DevelopmentUserSeeder::class] : []),
+            AdminSeeder::class,
+            ...($demo ? [
+                QuestionTagSeeder::class,
+                QuestionBankSeeder::class,
+                QuestionWorkflowSeeder::class,
+                MockExamSeeder::class,
+            ] : []),
         ]);
     }
 }

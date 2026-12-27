@@ -3,7 +3,197 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/* Dark mode follows the .dark class on <html>, set by the theme toggle. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens. Components use only these, so both themes stay in step. */
+:root {
+    color-scheme: light;
+    --background: #F7F8FC;
+    --surface: #FFFFFF;
+    --card: #FFFFFF;
+    --sidebar: #F8F9FC;
+    --foreground: #1C1A24;
+    --muted: #F2F3F8;
+    --muted-foreground: #5D5A6B;
+    --border: #E2E4EC;
+    --input: #E2E4EC;
+    --primary: #6336E5;
+    --primary-hover: #4B05CE;
+    --primary-foreground: #FFFFFF;
+    --link: #4B05CE;
+    --accent: #EEF0FF;
+    --accent-foreground: #4338CA;
+    --success: #15803D;
+    --success-soft: #DCFCE7;
+    --warning: #B45309;
+    --warning-soft: #FEF3C7;
+    --danger: #BA1A1A;
+    --danger-soft: #FFDAD6;
+    --danger-foreground: #FFFFFF;
+    --inverse: #1C1A24;
+    --inverse-foreground: #F5EEFD;
+}
+
+.dark {
+    color-scheme: dark;
+    --background: #121118;
+    --surface: #181620;
+    --card: #1F1D29;
+    --sidebar: #181620;
+    --foreground: #ECEAF4;
+    --muted: #23212E;
+    --muted-foreground: #B8B3C7;
+    --border: #2F2C3D;
+    --input: #3A3749;
+    --primary: #6336E5;
+    --primary-hover: #7449F0;
+    --primary-foreground: #FFFFFF;
+    --link: #CCBEFF;
+    --accent: #2A244A;
+    --accent-foreground: #D8CEFF;
+    --success: #86EFAC;
+    --success-soft: #14351F;
+    --warning: #FCD34D;
+    --warning-soft: #3B2915;
+    --danger: #FFB4AB;
+    --danger-soft: #5C0A0A;
+    --danger-foreground: #690005;
+    --inverse: #363344;
+    --inverse-foreground: #ECEAF4;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-surface: var(--surface);
+    --color-card: var(--card);
+    --color-sidebar: var(--sidebar);
+    --color-foreground: var(--foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-primary: var(--primary);
+    --color-primary-hover: var(--primary-hover);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-link: var(--link);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-success: var(--success);
+    --color-success-soft: var(--success-soft);
+    --color-warning: var(--warning);
+    --color-warning-soft: var(--warning-soft);
+    --color-danger: var(--danger);
+    --color-danger-soft: var(--danger-soft);
+    --color-danger-foreground: var(--danger-foreground);
+    --color-inverse: var(--inverse);
+    --color-inverse-foreground: var(--inverse-foreground);
+}
+
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Instrument Sans', 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Mulish', 'Instrument Sans', 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    *,
+    ::before,
+    ::after {
+        border-color: var(--border);
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+    }
+}
+
+/* Shared look of text-like form controls. */
+@utility field {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--input);
+    border-radius: var(--radius-lg);
+    background-color: var(--card);
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+    font-size: var(--text-sm);
+
+    &[aria-invalid='true'] {
+        border-color: var(--danger);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+    }
+}
+
+/* Label colours for grouping cards; picked by the parent record's id. */
+.cat-0 {
+    background-color: #FFF0EB;
+    color: #C2410C;
+}
+.dark .cat-0 {
+    background-color: #3D221B;
+    color: #FDBA74;
+}
+.cat-1 {
+    background-color: #EEF2FF;
+    color: #4338CA;
+}
+.dark .cat-1 {
+    background-color: #23264D;
+    color: #A5B4FC;
+}
+.cat-2 {
+    background-color: #E6FFFA;
+    color: #0F766E;
+}
+.dark .cat-2 {
+    background-color: #163331;
+    color: #5EEAD4;
+}
+.cat-3 {
+    background-color: #FEF9C3;
+    color: #A16207;
+}
+.dark .cat-3 {
+    background-color: #383016;
+    color: #FDE047;
+}
+.cat-4 {
+    background-color: #E0F2FE;
+    color: #0369A1;
+}
+.dark .cat-4 {
+    background-color: #173044;
+    color: #7DD3FC;
+}
+.cat-5 {
+    background-color: #F3E8FF;
+    color: #7E22CE;
+}
+.dark .cat-5 {
+    background-color: #331F47;
+    color: #D8B4FE;
+}
+.cat-6 {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+.dark .cat-6 {
+    background-color: #3B2915;
+    color: #FCD34D;
+}
+
+[x-cloak] {
+    display: none !important;
 }
